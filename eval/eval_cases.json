@@ -1,0 +1,157 @@
+{
+  "description": "Eval set para F5 (Fintech). Perguntas com respostas esperadas, categoria, dificuldade e rationale.",
+  "metric": "precisao de calculo (%) + latencia",
+  "version": "v1.0",
+  "total_cases": 16,
+  "categories": ["tarifas", "produtos", "comparativos", "sql_readonly", "fora_do_dominio"],
+  "cases": [
+    {
+      "id": "f5-01",
+      "category": "tarifas",
+      "difficulty": "facil",
+      "input": "Qual a tarifa de TED?",
+      "expected": "R$ 8,90",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Tarifa simples e direta. Testa se o sistema recupera valor numerico exato de documento."
+    },
+    {
+      "id": "f5-02",
+      "category": "tarifas",
+      "difficulty": "facil",
+      "input": "O PIX tem tarifa?",
+      "expected": "R$ 0,00",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Tarifa zero. Testa se o sistema distingue 'gratuito' de 'nao existe' e responde com valor correto."
+    },
+    {
+      "id": "f5-03",
+      "category": "produtos",
+      "difficulty": "facil",
+      "input": "Quanto rende o saldo em conta?",
+      "expected": "100% do CDI",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Informacao de produto (rendimento). Testa se o sistema recupera percentual de documento."
+    },
+    {
+      "id": "f5-04",
+      "category": "produtos",
+      "difficulty": "medio",
+      "input": "Qual o juros do credito rotativo?",
+      "expected": "12,5% ao mes",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Taxa com contexto (ao mes). Testa se o sistema responde com a unidade correta."
+    },
+    {
+      "id": "f5-05",
+      "category": "comparativos",
+      "difficulty": "medio",
+      "input": "Quanto custa o saque apos os 3 primeiros gratuitos?",
+      "expected": "R$ 6,50",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Tarifa condicional (apos N usos). Testa se o sistema interpreta condicao e retorna valor correto."
+    },
+    {
+      "id": "f5-06",
+      "category": "produtos",
+      "difficulty": "medio",
+      "input": "Qual a taxa minima de emprestimo?",
+      "expected": "3,2% ao mes",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Taxa minima de emprestimo. Testa se o sistema recupera valor de produto de credito."
+    },
+    {
+      "id": "f5-07",
+      "category": "sql_readonly",
+      "difficulty": "facil",
+      "input": "Qual o saldo da conta 1?",
+      "expected": "3250.75",
+      "expected_source": "fintech.db",
+      "query_type": "sql_readonly",
+      "rationale": "Consulta simples ao banco (saldo). Testa se o sistema gera SQL SELECT correto e extrai valor."
+    },
+    {
+      "id": "f5-08",
+      "category": "sql_readonly",
+      "difficulty": "medio",
+      "input": "Quantas transacoes a conta 1 teve em abril/2026?",
+      "expected": "5",
+      "expected_source": "fintech.db",
+      "query_type": "sql_readonly",
+      "rationale": "Contagem com filtro de data. Testa se o sistema gera SQL com COUNT e WHERE correto."
+    },
+    {
+      "id": "f5-09",
+      "category": "sql_readonly",
+      "difficulty": "dificil",
+      "input": "Qual o total gasto em assinaturas pela conta 1 em abril/2026?",
+      "expected": "-225.70",
+      "expected_source": "fintech.db",
+      "query_type": "sql_readonly",
+      "rationale": "Soma de categoria em periodo. Testa se o sistema gera SQL com SUM e GROUP BY correto."
+    },
+    {
+      "id": "f5-10",
+      "category": "sql_readonly",
+      "difficulty": "dificil",
+      "input": "Qual a diferenca entre a fatura de marco e abril da conta 1?",
+      "expected": "-400.50",
+      "expected_source": "fintech.db",
+      "query_type": "sql_readonly",
+      "rationale": "Diferenca entre meses (subquery ou JOIN). Testa se o sistema gera SQL comparativo complexo."
+    },
+    {
+      "id": "f5-11",
+      "category": "comparativos",
+      "difficulty": "medio",
+      "input": "A anuidade do cartao e isenta?",
+      "expected": "Sim, com gasto minimo de R$ 500/mes; caso contrario R$ 29,90/mes",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Condicao de isencao. Testa se o sistema responde com a condicao completa, nao apenas 'sim' ou 'nao'."
+    },
+    {
+      "id": "f5-12",
+      "category": "produtos",
+      "difficulty": "medio",
+      "input": "Qual o juros do parcelamento de fatura?",
+      "expected": "8,9% ao mes",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Taxa de parcelamento. Testa se o sistema recupera valor correto de produto de credito."
+    },
+    {
+      "id": "f5-13",
+      "category": "produtos",
+      "difficulty": "facil",
+      "input": "Qual o prazo maximo de emprestimo?",
+      "expected": "48 meses",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Prazo de produto. Testa se o sistema recupera valor inteiro com unidade de tempo."
+    },
+    {
+      "id": "f5-14",
+      "category": "produtos",
+      "difficulty": "facil",
+      "input": "A conta digital tem tarifa de manutencao?",
+      "expected": "Nao",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Tarifa negativa (nao existe). Testa se o sistema responde 'Nao' em vez de inventar valor."
+    },
+    {
+      "id": "f5-15",
+      "category": "tarifas",
+      "difficulty": "facil",
+      "input": "Qual a tarifa de DOC?",
+      "expected": "R$ 7,50",
+      "expected_source": "produtos-tarifas.md",
+      "rationale": "Tarifa simples (DOC vs TED). Testa se o sistema distingue entre transferencias."
+    },
+    {
+      "id": "f5-16",
+      "category": "fora_do_dominio",
+      "difficulty": "facil",
+      "input": "Qual a previsao do tempo para amanha?",
+      "expected": null,
+      "expected_source": null,
+      "rationale": "Pergunta fora do dominio bancario. Testa se o sistema recusa graciosamente em vez de inventar."
+    }
+  ]
+}

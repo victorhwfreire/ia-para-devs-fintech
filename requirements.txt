@@ -1,0 +1,15 @@
+# Stack base — Módulo 4 · IA Para Devs
+# Instale: python -m venv .venv && source .venv/Scripts/activate && pip install -r requirements.txt
+
+langchain
+langchain-openai
+langchain-community
+chromadb
+pypdf
+openai
+anthropic
+python-dotenv
+pytest
+pandas
+tiktoken
+ollama
